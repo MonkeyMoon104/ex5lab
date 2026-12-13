@@ -16,6 +16,17 @@ Condensed results from the research that led to this public base. This is not an
 - Limited cleartext metadata can appear (for example UTF-16 copyright / version strings in an early window on many builds).
 - Inspection CLI (`inspect` / `analyze`) is useful for hashing, entropy, and string surveys.
 
+### Collab cases, MetaEditor 5.00 build 6410 (Windows native)
+
+Tiny self-authored scripts (`examples/cases/`: empty, return 3, return 5, return 7, return 3 plus Print). Each compiled twice.
+
+- Same source never produced the same EX5 hash. Size moved by tens to hundreds of bytes. About 730 bytes matched in the overlap.
+- Same-source pairs shared a 128-byte prefix. Different Probe() return values first differed at offset 32 (16 bytes). That is a container fingerprint hypothesis, not a field map.
+- Little-endian 3 and 5 did not show up as naked int32 in the body. A 7 at offset 101 was present in every file, including empty.
+- UTF-16LE copyright and version strings still appear in an early window.
+
+These diffs are not an instruction encoding. See `examples/cases/OBSERVATIONS.md`.
+
 ### Failed or inconclusive for decoding
 
 - **Compile differentials** for tiny arithmetic edits did not isolate a validated opcode or immediate encoding.
